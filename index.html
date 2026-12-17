@@ -268,6 +268,67 @@
     }
     .orb-core img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
+  
+    /* Diagonal construction-site status ribbons for universe cards */
+    .world-card {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .world-card::after {
+      content: attr(data-status);
+      position: absolute;
+      z-index: 5;
+      top: 43%;
+      left: -22%;
+      width: 144%;
+      padding: 9px 0 8px;
+      transform: rotate(-28deg);
+      transform-origin: center;
+      text-align: center;
+      white-space: nowrap;
+      color: #17140d;
+      background:
+        repeating-linear-gradient(
+          135deg,
+          #f5dc32 0,
+          #f5dc32 19px,
+          #171511 19px,
+          #171511 38px
+        );
+      border-top: 2px solid #f5dc32;
+      border-bottom: 2px solid #f5dc32;
+      font-family: Inter, Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: .16em;
+      line-height: 1.2;
+      text-shadow: 0 1px 0 rgba(255,255,255,.18);
+      box-shadow: 0 3px 9px rgba(0,0,0,.55);
+      pointer-events: none;
+    }
+    .world-card[data-status="IN DEVELOPMENT"]::after {
+      color: #17140d;
+    }
+    .world-card[data-status="COMING SOON"]::after {
+      background: repeating-linear-gradient(135deg, #d5c39b 0, #d5c39b 19px, #30271b 19px, #30271b 38px);
+      border-color: #d5c39b;
+      color: #17140d;
+    }
+    .world-card[data-status="ESTABLISHED"]::after {
+      background: repeating-linear-gradient(135deg, #a8b39a 0, #a8b39a 19px, #222b20 19px, #222b20 38px);
+      border-color: #a8b39a;
+      color: #11170f;
+    }
+    @media (max-width: 560px) {
+      .world-card::after {
+        top: 42%;
+        font-size: 9px;
+        padding: 7px 0 6px;
+        letter-spacing: .12em;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -302,6 +363,7 @@
         <div class="hero-art" aria-hidden="true">
           <div class="orbital"><div class="orb-core"><img src="archive-assets/lewis-stockton-icon.webp" alt="Lewis Stockton illustrated portrait" /></div><i class="star s1"></i><i class="star s2"></i><i class="star s3"></i></div>
           <div class="art-label">Worlds · Stories · Lore</div>
+
         </div>
       </div>
     </section>
@@ -313,41 +375,54 @@
           <a class="text-link" href="main-menu.html">View the original index ↗</a>
         </div>
         <div class="world-grid" id="worldGrid">
-          <a class="world-card card-fer" data-search="world of fera fera fantasy magic aether nations history races" href="0.-profile-pinned/fera-world-basic-information.html">
+          <a class="world-card card-fer" data-search="world of fera fera fantasy magic aether nations history races" href="0.-profile-pinned/fera-world-basic-information.html" data-status="IN DEVELOPMENT">
             <div class="card-top"><div class="card-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M5 15h14M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9S9.5 5.5 12 3Z"/></svg></div><h3>The World of Fera</h3><p>An expansive fantasy setting of nations, peoples, magic, history and conflict.</p></div>
             <div class="card-bottom"><span>Fantasy · Worldbuilding</span><span class="arrow">↗</span></div>
           </a>
-          <div class="world-card card-horror" data-search="mortal appetite horror chloe arend concordia mortis an education in flesh">
+          <div class="world-card card-horror" data-search="mortal appetite horror chloe arend concordia mortis an education in flesh" data-status="IN DEVELOPMENT">
             <div class="card-top"><div class="card-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3 21 8v8l-9 5-9-5V8l9-5Z"/><path d="M9 10h.01M15 10h.01M9 15c2-1.5 4-1.5 6 0"/></svg></div><h3>Mortal Appetite</h3><p>A dark psychological horror series exploring appetite, identity and the human condition.</p></div>
             <div class="card-bottom"><span>Horror · Fiction</span><span class="arrow">Portal in development</span></div>
           </div>
-          <a class="world-card card-faith" data-search="faithless faith hopkins contemporary drama characters" href="2.-roleplay/faithless-character-list.html">
+          <a class="world-card card-faith" data-search="faithless faith hopkins contemporary drama characters" href="2.-roleplay/faithless-character-list.html" data-status="IN DEVELOPMENT">
             <div class="card-top"><div class="card-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-8-4.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.5-8 11-8 11Z"/><path d="M8 12h8"/></svg></div><h3>Faithless</h3><p>A raw, character-driven contemporary drama about anger, survival and fragile connections.</p></div>
             <div class="card-bottom"><span>Drama · Characters</span><span class="arrow">↗</span></div>
           </a>
-          <a class="world-card card-metro" data-search="metro of ashes post apocalypse nuclear wasteland survival underground" href="main-menu.html#metro-of-ashes">
+          <a class="world-card card-metro" data-search="metro of ashes post apocalypse nuclear wasteland survival underground" href="main-menu.html#metro-of-ashes" data-status="IN DEVELOPMENT">
             <div class="card-top"><div class="card-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Metro of Ashes</h3><p>A frozen post-apocalyptic wasteland where humanity clings to life beneath the old world.</p></div>
             <div class="card-bottom"><span>Post-apocalyptic · Survival</span><span class="arrow">↗</span></div>
           </a>
-          <a class="world-card card-net" data-search="net .net cyberpunk science fiction hacker" href="main-menu.html#net">
+          <a class="world-card card-net" data-search="net .net cyberpunk science fiction hacker" href="main-menu.html#net" data-status="IN DEVELOPMENT">
             <div class="card-top"><div class="card-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 9l3 2-3 2M13 13h4"/></svg></div><h3>.Net</h3><p>A cyberpunk setting of networks, technology, identity and the people navigating the digital world.</p></div>
             <div class="card-bottom"><span>Cyberpunk · Science fiction</span><span class="arrow">↗</span></div>
           </a>
-          <a class="world-card card-sci" data-search="void apostasy science fiction empire aliens mutants heretics space" href="main-menu.html#the-void-apostasy">
+          <a class="world-card card-sci" data-search="void apostasy science fiction empire aliens mutants heretics space" href="main-menu.html#the-void-apostasy" data-status="IN DEVELOPMENT">
             <div class="card-top"><div class="card-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="2.5"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-30 12 12)"/><path d="M12 2v2M20 19l-1.5-1.5"/></svg></div><h3>Void Apostasy</h3><p>A far-future human Empire struggling to survive against aliens, mutants and heresy.</p></div>
             <div class="card-bottom"><span>Science fiction · Space opera</span><span class="arrow">↗</span></div>
           </a>
-          <a class="world-card" data-search="citadel of darkness william blake limbo horror novel" href="5.-books/non-published/novel/citadel-of-darkness-(novel).html">
+          <a class="world-card" data-search="citadel of darkness william blake limbo horror novel" href="5.-books/non-published/novel/citadel-of-darkness-(novel).html" data-status="IN DEVELOPMENT">
             <div class="card-top"><div class="card-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22V4.5Z"/><path d="M4 5h13M8 8h8M8 12h7"/></svg></div><h3>Citadel of Darkness</h3><p>A writer trapped in Limbo must turn creativity itself into a way home.</p></div>
             <div class="card-bottom"><span>Novel · Dark fantasy</span><span class="arrow">↗</span></div>
           </a>
-          <a class="world-card" data-search="tunnels of despair horror underground" href="main-menu.html#tunnels-of-despair">
+          <a class="world-card" data-search="tunnels of despair horror underground" href="main-menu.html#tunnels-of-despair" data-status="IN DEVELOPMENT">
             <div class="card-top"><div class="card-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 21V11a9 9 0 0 1 18 0v10M7 21v-9a5 5 0 0 1 10 0v9M11 21v-9a1 1 0 0 1 2 0v9"/></svg></div><h3>Tunnels of Despair</h3><p>An unsettling setting of dark passages, hidden places and things best left undiscovered.</p></div>
             <div class="card-bottom"><span>Horror · Setting</span><span class="arrow">↗</span></div>
           </a>
-          <a class="world-card" data-search="the way the stars fall science fiction" href="main-menu.html#the-way-the-stars-fall">
+          <a class="world-card" data-search="the way the stars fall science fiction" href="main-menu.html#the-way-the-stars-fall" data-status="IN DEVELOPMENT">
             <div class="card-top"><div class="card-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m12 2 2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2L12 2Z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></svg></div><h3>The Way the Stars Fall</h3><p>Another corner of the archive, waiting to be explored.</p></div>
             <div class="card-bottom"><span>Fiction · Universe</span><span class="arrow">↗</span></div>
+          </a>
+
+<a class="world-card card-horror" data-status="IN DEVELOPMENT" data-search="dead north violet quinn horror winter snow" href="main-menu.html#dead-north">
+            <div class="card-top"><div class="card-symbol">❄</div><h3>Dead North</h3><p>A northern horror setting featuring Dr Violet Quinn.</p></div>
+            <div class="card-bottom"><span>Horror · Setting</span><span class="arrow">↗</span></div>
+          </a>
+<a class="world-card card-horror" data-status="IN DEVELOPMENT" data-search="velvet veil vampire masquerade lucien" href="main-menu.html#velvet-veil">
+            <div class="card-top"><div class="card-symbol">♛</div><h3>Velvet Veil</h3><p>A vampire-themed setting of masks, intrigue and the night.</p></div>
+            <div class="card-bottom"><span>Gothic · Vampire fiction</span><span class="arrow">↗</span></div>
+          </a>
+<a class="world-card card-sci" data-status="IN DEVELOPMENT" data-search="the long war" href="main-menu.html#the-long-war">
+            <div class="card-top"><div class="card-symbol">⚔</div><h3>The Long War</h3><p>A setting currently being developed.</p></div>
+            <div class="card-bottom"><span>Setting · In development</span><span class="arrow">↗</span></div>
           </a>
         </div>
         <div class="no-results" id="noResults">No matching universes found. Try another search.</div>
