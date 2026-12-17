@@ -329,6 +329,27 @@
       }
     }
 
+  
+    .card-symbol {
+      width: 76px;
+      height: 76px;
+      flex: 0 0 76px;
+      overflow: hidden;
+      padding: 0;
+      border: 1px solid #a18456;
+      border-radius: 50%;
+      background: #17130f;
+      box-shadow: 0 3px 12px rgba(0,0,0,.45), 0 0 0 3px rgba(173,143,96,.10);
+    }
+    .card-symbol img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .card-top { align-items: flex-start; gap: 16px; }
+    .card-top > h3, .card-top > p { min-width: 0; }
+
   </style>
 </head>
 <body>
@@ -376,15 +397,15 @@
         </div>
         <div class="world-grid" id="worldGrid">
           <a class="world-card card-fer" data-search="world of fera fera fantasy magic aether nations history races" href="0.-profile-pinned/fera-world-basic-information.html" data-status="IN DEVELOPMENT">
-            <div class="card-top"><div class="card-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M5 15h14M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9S9.5 5.5 12 3Z"/></svg></div><h3>The World of Fera</h3><p>An expansive fantasy setting of nations, peoples, magic, history and conflict.</p></div>
+            <div class="card-top"><div class="card-symbol"><img src="archive-assets/world-of-fera.webp" alt="The World of Fera setting emblem" /></div><h3>The World of Fera</h3><p>An expansive fantasy setting of nations, peoples, magic, history and conflict.</p></div>
             <div class="card-bottom"><span>Fantasy · Worldbuilding</span><span class="arrow">↗</span></div>
           </a>
           <div class="world-card card-horror" data-search="mortal appetite horror chloe arend concordia mortis an education in flesh" data-status="IN DEVELOPMENT">
-            <div class="card-top"><div class="card-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3 21 8v8l-9 5-9-5V8l9-5Z"/><path d="M9 10h.01M15 10h.01M9 15c2-1.5 4-1.5 6 0"/></svg></div><h3>Mortal Appetite</h3><p>A dark psychological horror series exploring appetite, identity and the human condition.</p></div>
+            <div class="card-top"><div class="card-symbol"><img src="archive-assets/mortal-appetite.webp" alt="Mortal Appetite setting emblem" /></div><h3>Mortal Appetite</h3><p>A dark psychological horror series exploring appetite, identity and the human condition.</p></div>
             <div class="card-bottom"><span>Horror · Fiction</span><span class="arrow">Portal in development</span></div>
           </div>
           <a class="world-card card-faith" data-search="faithless faith hopkins contemporary drama characters" href="2.-roleplay/faithless-character-list.html" data-status="IN DEVELOPMENT">
-            <div class="card-top"><div class="card-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-8-4.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.5-8 11-8 11Z"/><path d="M8 12h8"/></svg></div><h3>Faithless</h3><p>A raw, character-driven contemporary drama about anger, survival and fragile connections.</p></div>
+            <div class="card-top"><div class="card-symbol"><img src="archive-assets/faithless.webp" alt="Faithless setting emblem" /></div><h3>Faithless</h3><p>A raw, character-driven contemporary drama about anger, survival and fragile connections.</p></div>
             <div class="card-bottom"><span>Drama · Characters</span><span class="arrow">↗</span></div>
           </a>
           <a class="world-card card-metro" data-search="metro of ashes post apocalypse nuclear wasteland survival underground" href="main-menu.html#metro-of-ashes" data-status="IN DEVELOPMENT">
@@ -392,15 +413,15 @@
             <div class="card-bottom"><span>Post-apocalyptic · Survival</span><span class="arrow">↗</span></div>
           </a>
           <a class="world-card card-net" data-search="net .net cyberpunk science fiction hacker" href="main-menu.html#net" data-status="IN DEVELOPMENT">
-            <div class="card-top"><div class="card-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 9l3 2-3 2M13 13h4"/></svg></div><h3>.Net</h3><p>A cyberpunk setting of networks, technology, identity and the people navigating the digital world.</p></div>
+            <div class="card-top"><div class="card-symbol"><img src="archive-assets/net.webp" alt=".Net setting emblem" /></div><h3>.Net</h3><p>A cyberpunk setting of networks, technology, identity and the people navigating the digital world.</p></div>
             <div class="card-bottom"><span>Cyberpunk · Science fiction</span><span class="arrow">↗</span></div>
           </a>
           <a class="world-card card-sci" data-search="void apostasy science fiction empire aliens mutants heretics space" href="main-menu.html#the-void-apostasy" data-status="IN DEVELOPMENT">
-            <div class="card-top"><div class="card-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="2.5"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-30 12 12)"/><path d="M12 2v2M20 19l-1.5-1.5"/></svg></div><h3>Void Apostasy</h3><p>A far-future human Empire struggling to survive against aliens, mutants and heresy.</p></div>
+            <div class="card-top"><div class="card-symbol"><img src="archive-assets/void-apostasy.webp" alt="Void Apostasy setting emblem" /></div><h3>Void Apostasy</h3><p>A far-future human Empire struggling to survive against aliens, mutants and heresy.</p></div>
             <div class="card-bottom"><span>Science fiction · Space opera</span><span class="arrow">↗</span></div>
           </a>
           <a class="world-card" data-search="citadel of darkness william blake limbo horror novel" href="5.-books/non-published/novel/citadel-of-darkness-(novel).html" data-status="IN DEVELOPMENT">
-            <div class="card-top"><div class="card-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22V4.5Z"/><path d="M4 5h13M8 8h8M8 12h7"/></svg></div><h3>Citadel of Darkness</h3><p>A writer trapped in Limbo must turn creativity itself into a way home.</p></div>
+            <div class="card-top"><div class="card-symbol"><img src="archive-assets/citadel-of-darkness.webp" alt="Citadel of Darkness setting emblem" /></div><h3>Citadel of Darkness</h3><p>A writer trapped in Limbo must turn creativity itself into a way home.</p></div>
             <div class="card-bottom"><span>Novel · Dark fantasy</span><span class="arrow">↗</span></div>
           </a>
           <a class="world-card" data-search="tunnels of despair horror underground" href="main-menu.html#tunnels-of-despair" data-status="IN DEVELOPMENT">
@@ -413,11 +434,11 @@
           </a>
 
 <a class="world-card card-horror" data-status="IN DEVELOPMENT" data-search="dead north violet quinn horror winter snow" href="main-menu.html#dead-north">
-            <div class="card-top"><div class="card-symbol">❄</div><h3>Dead North</h3><p>A northern horror setting featuring Dr Violet Quinn.</p></div>
+            <div class="card-top"><div class="card-symbol"><img src="archive-assets/dead-north.webp" alt="Dead North setting emblem" /></div><h3>Dead North</h3><p>A northern horror setting featuring Dr Violet Quinn.</p></div>
             <div class="card-bottom"><span>Horror · Setting</span><span class="arrow">↗</span></div>
           </a>
 <a class="world-card card-horror" data-status="IN DEVELOPMENT" data-search="velvet veil vampire masquerade lucien" href="main-menu.html#velvet-veil">
-            <div class="card-top"><div class="card-symbol">♛</div><h3>Velvet Veil</h3><p>A vampire-themed setting of masks, intrigue and the night.</p></div>
+            <div class="card-top"><div class="card-symbol"><img src="archive-assets/velvet-veil.webp" alt="Velvet Veil setting emblem" /></div><h3>Velvet Veil</h3><p>A vampire-themed setting of masks, intrigue and the night.</p></div>
             <div class="card-bottom"><span>Gothic · Vampire fiction</span><span class="arrow">↗</span></div>
           </a>
 <a class="world-card card-sci" data-status="IN DEVELOPMENT" data-search="the long war" href="main-menu.html#the-long-war">
