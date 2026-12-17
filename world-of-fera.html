@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17120f">
+<title>The World of Fera | The Archives</title>
+<style>
+:root{--ink:#17120f;--ink2:#211915;--panel:#282019;--panel2:#30251d;--paper:#e4d2ae;--muted:#b7a58a;--brass:#b79a68;--red:#873e36;--line:rgba(190,160,111,.3);--max:1180px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#463126 0,transparent 42rem),linear-gradient(#17120f,#100d0b 78%);color:var(--paper);font:16px/1.65 Georgia,"Times New Roman",serif}
+a{color:inherit;text-decoration:none}a:hover{color:#f3dfb9}.wrap{width:min(var(--max),calc(100% - 44px));margin:auto}
+.top{background:rgba(18,14,12,.95);border-bottom:3px double var(--brass);position:sticky;top:0;z-index:5}
+.topin{height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{letter-spacing:.2em;text-transform:uppercase;font-size:.75rem;color:#e8d7b7}.brand b{color:var(--brass);font-size:1rem;margin-right:10px}
+.nav{display:flex;gap:24px;color:var(--muted);font-size:.88rem}.nav a:last-child{border:1px solid var(--line);padding:7px 12px}
+.breadcrumb{padding:23px 0 0;color:#9f8c72;font-size:.76rem;letter-spacing:.12em;text-transform:uppercase}
+.hero{padding:38px 0 44px;display:grid;grid-template-columns:1fr 330px;gap:48px;align-items:center;border-bottom:1px solid var(--line)}
+.kicker{color:var(--brass);font-size:.72rem;letter-spacing:.24em;text-transform:uppercase}
+h1{font-size:clamp(3rem,7vw,5.6rem);line-height:.98;font-weight:400;letter-spacing:-.045em;margin:15px 0 18px}
+h1 em{color:#c08a70;font-weight:400}
+.lede{font-size:1.08rem;color:#c5b59a;max-width:690px;margin:0 0 22px}
+.meta{display:flex;gap:10px;flex-wrap:wrap}.tag{border:1px solid var(--line);padding:5px 10px;color:#c7b28e;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase}
+.seal{width:280px;aspect-ratio:1;border-radius:50%;padding:10px;border:3px double var(--brass);box-shadow:0 0 0 8px rgba(183,154,104,.06),0 18px 40px #090706;justify-self:center;background:#0d0b09}
+.seal img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.contents{padding:42px 0 58px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:20px}
+.eyebrow{color:#b28d63;text-transform:uppercase;letter-spacing:.2em;font-size:.68rem}
+h2{font-size:2.25rem;font-weight:400;line-height:1.1;margin:5px 0 0}
+.sub{color:var(--muted);font-size:.9rem;margin:7px 0 0}
+.index{color:#b28d63;font-size:.78rem;letter-spacing:.1em}
+
+.feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tile{
+  --leather-a:#39232a;--leather-b:#24171b;--emblem:#c6a477;--emblem-soft:rgba(198,164,119,.12);
+  position:relative;min-height:190px;display:grid;grid-template-columns:158px minmax(0,1fr);
+  align-items:center;gap:18px;padding:19px 22px;overflow:hidden;
+  border:1px solid rgba(190,160,111,.52);
+  outline:1px solid rgba(190,160,111,.14);outline-offset:-5px;
+  background:
+    radial-gradient(ellipse at 24% 50%,var(--emblem-soft),transparent 48%),
+    linear-gradient(135deg,var(--leather-a) 0%,var(--leather-b) 100%);
+  box-shadow:inset 0 0 28px rgba(0,0,0,.28),0 7px 16px rgba(0,0,0,.18);
+  transition:transform .2s,border-color .2s,background .2s
+}
+.tile:nth-child(2){--leather-a:#294239;--leather-b:#182a25;--emblem:#c4b18a;--emblem-soft:rgba(196,177,138,.13)}
+.tile:nth-child(3){--leather-a:#493426;--leather-b:#2b1e17;--emblem:#c7a16d;--emblem-soft:rgba(199,161,109,.13)}
+.tile:nth-child(4){--leather-a:#343033;--leather-b:#1e1b20;--emblem:#bca9a0;--emblem-soft:rgba(188,169,160,.12)}
+.tile:nth-child(5){--leather-a:#3b3024;--leather-b:#241c16;--emblem:#c5aa7b;--emblem-soft:rgba(197,170,123,.13)}
+.tile:nth-child(6){--leather-a:#29383b;--leather-b:#172326;--emblem:#aebbb1;--emblem-soft:rgba(174,187,177,.12)}
+.tile:before{
+  content:"";position:absolute;inset:8px;pointer-events:none;
+  border:1px solid rgba(183,154,104,.15)
+}
+.tile:after{
+  content:"";position:absolute;left:166px;top:24px;bottom:24px;width:1px;
+  background:linear-gradient(transparent,rgba(183,154,104,.34),transparent)
+}
+.tile:hover{transform:translateY(-3px);border-color:var(--emblem);background:linear-gradient(135deg,var(--leather-a),var(--leather-b))}
+.tile>*{position:relative;z-index:1}
+.tile-art{
+  width:142px;height:142px;margin:0;display:flex;align-items:center;justify-content:center;
+  border:1px solid color-mix(in srgb,var(--emblem) 72%,transparent);border-radius:50%;
+  background:radial-gradient(circle,var(--leather-a) 0%,var(--leather-b) 76%);
+  box-shadow:0 0 0 5px rgba(190,160,111,.07),inset 0 0 18px rgba(0,0,0,.52)
+}
+.tile-art svg{width:118px;height:118px;overflow:visible;color:var(--emblem)}
+.tile-art svg g{stroke:currentColor !important}
+.tile-copy{display:block;min-width:0}
+.tile .num{color:var(--emblem);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase}
+.tile h3{font-size:1.55rem;font-weight:400;line-height:1.1;margin:10px 0 9px;color:#ead8b5}
+.tile p{font-size:.88rem;line-height:1.5;color:#b8a68d;margin:0;max-width:330px}
+.tile .go{position:absolute;right:20px;bottom:13px;color:#c49a6c;font-size:1rem}
+.section-head{margin-bottom:24px}
+.section-head h2{font-size:2.35rem}
+@media(max-width:800px){
+  .feature-grid{grid-template-columns:1fr}
+  .tile{min-height:170px;grid-template-columns:145px minmax(0,1fr)}
+  .tile:after{left:155px}
+}
+@media(max-width:540px){
+  .tile{grid-template-columns:104px minmax(0,1fr);gap:13px;padding:16px 14px;min-height:150px}
+  .tile:after{left:115px;top:20px;bottom:20px}
+  .tile-art{width:96px;height:96px}
+  .tile-art svg{width:82px;height:82px}
+  .tile h3{font-size:1.25rem;margin:7px 0}
+  .tile p{font-size:.8rem}
+  .tile .num{font-size:.58rem}
+}
+.lower{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;margin-top:22px}
+.panel{border:1px solid var(--line);background:rgba(39,29,22,.8);padding:25px}
+.panel h3{font-size:1.65rem;font-weight:400;margin:0 0 8px}.panel p{color:var(--muted);font-size:.9rem;margin:0 0 16px}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:9px}.links a{border-bottom:1px solid var(--line);padding:9px 2px;color:#d8c5a3;font-size:.88rem}.links a:after{content:" ↗";color:#b28d63}
+.record-list{display:grid;gap:0}.record{padding:11px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;font-size:.88rem}.record small{color:#9e896f;white-space:nowrap}
+.quote{margin:28px 0 0;padding:18px 22px;border-left:3px solid var(--red);background:rgba(135,62,54,.1);color:#c7b79c;font-style:italic}
+footer{border-top:3px double var(--brass);padding:23px 0 35px;color:#8f7d66;font-size:.76rem;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:800px){.hero{grid-template-columns:1fr;gap:28px}.seal{width:220px;grid-row:1}.feature-grid{grid-template-columns:repeat(2,1fr)}.lower{grid-template-columns:1fr}}
+@media(max-width:540px){.wrap{width:calc(100% - 30px)}.nav{gap:12px;font-size:.75rem}.nav a:nth-child(2),.nav a:nth-child(3){display:none}.feature-grid{grid-template-columns:1fr}.tile{min-height:155px}.hero{padding-top:24px}.seal{width:190px}.links{grid-template-columns:1fr}}
+
+@font-face {
+  font-family: "LewisStockton";
+  src: url("archive-assets/LewisFont.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+h1, h2, h3, .section-title {
+  font-family: "LewisStockton", Georgia, serif;
+  font-weight: normal;
+  letter-spacing: .015em;
+}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap topin"><a class="brand" href="index.html"><b>✦</b> The Stockton Archives</a><nav class="nav"><a href="#overview">Overview</a><a href="#index">Archive Index</a><a href="#records">Records</a><a href="index.html">Main Archive ↗</a></nav></div></header>
+<main class="wrap">
+<div class="breadcrumb">The Archives&nbsp; / &nbsp;Universes&nbsp; / &nbsp;The World of Fera</div>
+<section class="hero" id="overview">
+<div><div class="kicker">Universe dossier &nbsp;·&nbsp; Catalogue No. 001</div>
+<h1>The World<br>of <em>Fera</em></h1>
+<p class="lede">A world shaped by empires, ancient powers and the long shadows of history. Explore its peoples, nations, conflicts, legends and the forces that bind its history together.</p>
+<div class="meta"><span class="tag">Fantasy</span><span class="tag">Alternate history</span><span class="tag">Active archive</span></div></div>
+<div class="seal"><img src="archive-assets/world-of-fera.webp" alt="The World of Fera emblem"></div>
+</section>
+<section class="contents" id="index">
+<div class="section-head"><div><div class="eyebrow">THE WORLD OF FERA · ARCHIVE COLLECTION</div><h2>The Illustrated Volumes</h2><p class="sub">Six collections from the archive, each devoted to a different part of Fera.</p></div><div class="index">SIX CATALOGUED VOLUMES</div></div>
+<div class="feature-grid">
+<a class="tile" href="#"><div class="tile-art"><svg viewBox="0 0 120 120" role="img" aria-label="Engraved mountain and compass illustration"><g fill="none" stroke="#c2a16b" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="60" r="53"/><circle cx="60" cy="60" r="48" stroke-width=".55"/><path d="M15 78 39 43l13 17 13-27 39 45M23 78l16-22 8 10m13-8 5-10 24 30M18 87h84M28 92h64"/><path d="M60 10v21M49 21h22M60 12l-4 9 4-3 4 3z"/><path d="M18 98q8-12 16 0m52 0q8-12 16 0M35 84q8-5 15 0m20 0q8-5 15 0" stroke-width=".7"/><path d="m43 48 9-7 7 7m-2-4 7-7 8 8m-33 8 5-5" stroke-width=".65"/></g></svg></div><div class="tile-copy"><div class="num">VOL. I · THE LANDS</div><h3>Geography & Places</h3><p>Continents, regions, cities, settlements and places of note.</p></div><span class="go">↗</span></a>
+<a class="tile" href="#"><div class="tile-art"><svg viewBox="0 0 120 120" role="img" aria-label="Engraved hourglass and chronicle illustration"><g fill="none" stroke="#c2a16b" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="60" r="53"/><circle cx="60" cy="60" r="48" stroke-width=".55"/><path d="M43 24h34M46 28q0 15 14 28Q46 69 46 91h28q0-22-14-35 14-13 14-28zM43 94h34M48 31h24M48 88h24"/><path d="M51 38q9 8 18 0M52 81q8-8 16 0M60 56v8m-3 8h6"/><path d="M22 79q9-10 18 0v13H22zM80 78l18-10v24H80zM25 75l12-6 4 4m42 4 13-7M26 96h17m35 0h17"/><path d="M30 22q-8 8-8 18m76-18q8 8 8 18M21 40l3 5 3-5m68 0 3 5 3-5" stroke-width=".7"/></g></svg></div><div class="tile-copy"><div class="num">VOL. II · THE PAST</div><h3>History & Timeline</h3><p>From ancient origins to the events of the modern era.</p></div><span class="go">↗</span></a>
+<a class="tile" href="#"><div class="tile-art"><svg viewBox="0 0 120 120" role="img" aria-label="Engraved heraldic shield and crown illustration"><g fill="none" stroke="#c2a16b" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="60" r="53"/><circle cx="60" cy="60" r="48" stroke-width=".55"/><path d="m37 42 23-10 23 10-4 35q-8 17-19 23-11-6-19-23z"/><path d="m43 45 17-7 17 7-3 30q-6 13-14 18-8-5-14-18z"/><path d="m39 32 5-14 16 11 16-11 5 14M39 32h42M48 24l-3-8m27 8 3-8"/><path d="M60 49v30M48 63h24"/><path d="m60 52 4 7-4 7-4-7zM53 70l7-5 7 5-7 6z"/><path d="M18 45q10 5 16 15M102 45q-10 5-16 15M20 84q9-6 16-4m64 4q-9-6-16-4M24 96l9-7m63 7-9-7" stroke-width=".75"/></g></svg></div><div class="tile-copy"><div class="num">VOL. III · THE POWERS</div><h3>Nations & Factions</h3><p>Empires, kingdoms, federations, organisations and houses.</p></div><span class="go">↗</span></a>
+<a class="tile" href="#"><div class="tile-art"><svg viewBox="0 0 120 120" role="img" aria-label="Engraved classical cameo portrait illustration"><g fill="none" stroke="#c2a16b" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="60" r="53"/><circle cx="60" cy="60" r="48" stroke-width=".55"/><path d="M35 95q4-20 20-23l4-7q-8-5-8-18 0-19 16-19 17 0 18 18 1 15-11 22l4 7q13 5 17 20"/><path d="M52 48q5-12 17-11 9 1 13 9m-30 8q5 5 10 4m8 0q3-1 5-4m-13 12q5 4 10 0M47 85q13 8 27 0M40 100q20 9 40 0"/><path d="M28 83q-8-10-3-22m67 22q8-10 3-22M30 70l-5-5m65 5 5-5M27 90l-5 4m76-4 5 4" stroke-width=".75"/><path d="M47 31q13-12 27-3" stroke-width=".7"/></g></svg></div><div class="tile-copy"><div class="num">VOL. IV · THE PEOPLE</div><h3>Characters</h3><p>Notable figures, biographies, families and personalities.</p></div><span class="go">↗</span></a>
+<a class="tile" href="#"><div class="tile-art"><svg viewBox="0 0 120 120" role="img" aria-label="Engraved stag and raven illustration"><g fill="none" stroke="#c2a16b" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="60" r="53"/><circle cx="60" cy="60" r="48" stroke-width=".55"/><path d="M54 70q-12-9-8-23 5-10 17-6 9 4 8 16l-5 12M49 49l-8-13-2-13m2 13-9-8m9 8 1-14m28 31 8-13 2-13m-2 13 9-8m-9 8-1-14"/><path d="M50 71q-8 7-8 18h34q-1-13-10-19M49 83l-5 13m27-13 5 13"/><path d="M25 82q10-14 22-3l-4 14-17-1zM24 82l-8-4 9-2m8 0 5-6"/><path d="M78 79q11-10 19-1l-6 12-14-2zM91 78l9-6-1 9m-9-3 7 7"/><path d="M19 100q11-7 22 0m38 0q11-7 22 0" stroke-width=".7"/></g></svg></div><div class="tile-copy"><div class="num">VOL. V · THE LIVING</div><h3>Peoples & Creatures</h3><p>Species, cultures, wildlife and beings of the world.</p></div><span class="go">↗</span></a>
+<a class="tile" href="#"><div class="tile-art"><svg viewBox="0 0 120 120" role="img" aria-label="Engraved astrolabe and alchemical vessel illustration"><g fill="none" stroke="#c2a16b" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="60" r="53"/><circle cx="60" cy="60" r="48" stroke-width=".55"/><circle cx="57" cy="49" r="27"/><circle cx="57" cy="49" r="19"/><path d="M57 18v62M26 49h62M37 29l40 40M77 29 37 69M57 22q20 7 24 27-4 20-24 27-20-7-24-27 4-20 24-27z"/><path d="M57 76v9m-12 0h24M49 85l-5 7h26l-5-7"/><path d="M85 67h15v9q-7 5-7 13v10H82V89q0-8 8-13v-9M85 76h12M84 92h12"/><path d="M22 86h20v15H22zM27 81h10v5M22 91h20M28 86v15m8-15v15"/><path d="m18 26 3-6 3 6 6 3-6 3-3 6-3-6-6-3zM91 19l2-4 2 4 4 2-4 2-2 4-2-4-4-2z" stroke-width=".8"/></g></svg></div><div class="tile-copy"><div class="num">VOL. VI · THE ARTS</div><h3>Magic & Technology</h3><p>Aether, inventions, sciences, weapons and other disciplines.</p></div><span class="go">↗</span></a>
+</div>
+<div class="lower" id="records">
+<section class="panel"><div class="eyebrow">Reference collections</div><h3>Further Reading</h3><p>Additional subjects and specialist indexes from across the setting.</p><div class="links"><a href="#">Religion & Beliefs</a><a href="#">Language & Writing</a><a href="#">Military & Warfare</a><a href="#">Culture & Customs</a><a href="#">Artefacts & Relics</a><a href="#">Glossary</a></div></section>
+<section class="panel"><div class="eyebrow">From the catalogue</div><h3>Featured Records</h3><p>A small selection of entries to guide a first visit.</p><div class="record-list"><a class="record" href="#">The Üstün Empire <small>History</small></a><a class="record" href="#">The Ilmarian Imperium <small>Nation</small></a><a class="record" href="#">Aether <small>Arcana</small></a><a class="record" href="#">The Three Kingdoms <small>Geography</small></a></div></section>
+</div>
+<div class="quote">“Every empire leaves a record. Every age leaves its ghosts. The archive exists so that neither is forgotten.”</div>
+</section>
+<footer><span>THE STOCKTON ARCHIVES · UNIVERSE DOSSIER 001</span><span>Compiled and maintained by Lewis Stockton</span></footer>
+</main>
+</body></html>

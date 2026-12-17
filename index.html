@@ -330,25 +330,471 @@
     }
 
   
-    .card-symbol {
-      width: 76px;
-      height: 76px;
-      flex: 0 0 76px;
-      overflow: hidden;
-      padding: 0;
-      border: 1px solid #a18456;
-      border-radius: 50%;
-      background: #17130f;
-      box-shadow: 0 3px 12px rgba(0,0,0,.45), 0 0 0 3px rgba(173,143,96,.10);
+@font-face {
+  font-family: "LewisStockton";
+  src: url("archive-assets/LewisFont.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+h1, h2, h3, .world-card h3, .feature-panel h3 {
+  font-family: "LewisStockton", Georgia, serif;
+  font-weight: normal;
+  letter-spacing: .015em;
+}
+
+
+
+    /* The introductions are arranged as a shelf of horizontal, leather-bound volumes. */
+    .intro-directory{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:8px;
+      perspective:900px;
     }
-    .card-symbol img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+    .intro-entry{
+      position:relative;
+      display:flex;
+      align-items:center;
+      min-height:49px;
+      padding:7px 15px 7px 20px;
+      overflow:hidden;
+      text-decoration:none;
+      border:1px solid #92764e;
+      border-left:7px solid #b08b58;
+      border-right:3px solid #4a3327;
+      border-radius:3px 6px 6px 3px;
+      background:
+        linear-gradient(90deg,rgba(255,255,255,.055),transparent 8%,transparent 91%,rgba(0,0,0,.28)),
+        repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 4px),
+        linear-gradient(105deg,#4b2927 0%,#321d1d 48%,#241a18 100%);
+      box-shadow:inset 0 1px 0 rgba(255,230,185,.14),
+                 inset 0 -2px 0 rgba(0,0,0,.38),
+                 0 3px 6px rgba(0,0,0,.28);
+      transition:transform .18s ease,filter .18s ease,box-shadow .18s ease;
     }
-    .card-top { align-items: flex-start; gap: 16px; }
-    .card-top > h3, .card-top > p { min-width: 0; }
+    .intro-entry:nth-child(4n+2){
+      background:
+        linear-gradient(90deg,rgba(255,255,255,.055),transparent 8%,transparent 91%,rgba(0,0,0,.28)),
+        repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 4px),
+        linear-gradient(105deg,#34443a 0%,#24352d 52%,#192720 100%);
+    }
+    .intro-entry:nth-child(4n+3){
+      background:
+        linear-gradient(90deg,rgba(255,255,255,.055),transparent 8%,transparent 91%,rgba(0,0,0,.28)),
+        repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 4px),
+        linear-gradient(105deg,#59402b 0%,#3e2c20 52%,#2a2019 100%);
+    }
+    .intro-entry:nth-child(4n){
+      background:
+        linear-gradient(90deg,rgba(255,255,255,.055),transparent 8%,transparent 91%,rgba(0,0,0,.28)),
+        repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 4px),
+        linear-gradient(105deg,#3d3430 0%,#2c2522 52%,#201c1a 100%);
+    }
+    .intro-entry::before{
+      content:"";
+      position:absolute;
+      inset:4px 6px;
+      border-top:1px solid rgba(205,174,119,.58);
+      border-bottom:1px solid rgba(205,174,119,.58);
+      pointer-events:none;
+    }
+    .intro-entry::after{
+      content:"✦";
+      position:absolute;
+      left:9px;
+      top:50%;
+      transform:translateY(-50%);
+      color:#d1b27a;
+      font-size:.75rem;
+      text-shadow:0 1px 2px #130e0b;
+      pointer-events:none;
+    }
+    .intro-entry:hover{
+      transform:translateX(4px) rotateX(-1deg);
+      filter:brightness(1.15);
+      border-color:#d0ad70;
+      box-shadow:inset 0 1px 0 rgba(255,230,185,.2),0 5px 12px rgba(0,0,0,.4);
+    }
+    .intro-entry span{
+      display:flex;
+      align-items:center;
+      min-width:0;
+      width:100%;
+      padding-left:13px;
+    }
+    .intro-entry small,.intro-entry em,.intro-entry b{display:none}
+    .intro-entry strong{
+      display:block;
+      width:100%;
+      color:#ead8b4;
+      font-family:"LewisStockton",Georgia,serif;
+      font-size:1rem;
+      font-weight:400;
+      letter-spacing:.055em;
+      line-height:1.2;
+      text-align:center;
+      text-shadow:0 1px 2px rgba(0,0,0,.8);
+    }
+    .directory-split{display:grid;grid-template-columns:minmax(0,0.92fr) minmax(0,1.08fr);align-items:start;gap:30px}
+    .split-heading{
+      border-bottom:1px solid rgba(184,157,111,.42);
+    }
+    .split-heading h3{color:#e4d2ae}
+    .section-kicker{color:#b99a68}
+    .section-head h2,.hero h1{ text-shadow:0 2px 8px rgba(0,0,0,.45); }
+    .settings-column .world-card{
+      border-radius:3px;
+      border:1px solid #70583a;
+      background:linear-gradient(145deg,#302820,#211c17);
+      box-shadow:inset 0 0 0 2px rgba(190,157,103,.045),0 5px 15px rgba(0,0,0,.2);
+    }
+    .settings-column .world-card:hover{
+      transform:translateY(-2px);
+      border-color:#b08b58;
+      background:linear-gradient(145deg,#403326,#292119);
+      box-shadow:0 8px 18px rgba(0,0,0,.32);
+    }
+    .settings-column .world-card::before{
+      border-color:rgba(184,153,104,.10);
+      box-shadow:none;
+    }
+    .settings-column .card-symbol{
+      border-color:#806844;
+      color:#c2a16d;
+      background:rgba(0,0,0,.18);
+    }
+    @media(max-width:850px){
+      .directory-split{grid-template-columns:1fr}
+      .split-heading{min-height:0}
+      .intro-directory{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+    @media(max-width:560px){
+      .intro-directory{grid-template-columns:1fr}
+      .settings-column .world-grid{grid-template-columns:1fr}
+    }
+
+
+    /* Settings directory: matching leather-bound volumes on a second shelf. */
+    .settings-column .world-grid{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:8px;
+    }
+    .settings-column .world-card{
+      display:flex;
+      align-items:center;
+      min-height:49px;
+      height:auto;
+      padding:7px 15px 7px 20px;
+      overflow:hidden;
+      position:relative;
+      border:1px solid #92764e;
+      border-left:7px solid #b08b58;
+      border-right:3px solid #4a3327;
+      border-radius:3px 6px 6px 3px;
+      background:
+        linear-gradient(90deg,rgba(255,255,255,.055),transparent 8%,transparent 91%,rgba(0,0,0,.28)),
+        repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 4px),
+        linear-gradient(105deg,#4b2927 0%,#321d1d 48%,#241a18 100%);
+      box-shadow:inset 0 1px 0 rgba(255,230,185,.14),
+                 inset 0 -2px 0 rgba(0,0,0,.38),
+                 0 3px 6px rgba(0,0,0,.28);
+      transition:transform .18s ease,filter .18s ease,box-shadow .18s ease;
+      text-decoration:none;
+    }
+    .settings-column .world-card:nth-child(4n+2){
+      background:
+        linear-gradient(90deg,rgba(255,255,255,.055),transparent 8%,transparent 91%,rgba(0,0,0,.28)),
+        repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 4px),
+        linear-gradient(105deg,#34443a 0%,#24352d 52%,#192720 100%);
+    }
+    .settings-column .world-card:nth-child(4n+3){
+      background:
+        linear-gradient(90deg,rgba(255,255,255,.055),transparent 8%,transparent 91%,rgba(0,0,0,.28)),
+        repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 4px),
+        linear-gradient(105deg,#59402b 0%,#3e2c20 52%,#2a2019 100%);
+    }
+    .settings-column .world-card:nth-child(4n){
+      background:
+        linear-gradient(90deg,rgba(255,255,255,.055),transparent 8%,transparent 91%,rgba(0,0,0,.28)),
+        repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 4px),
+        linear-gradient(105deg,#3d3430 0%,#2c2522 52%,#201c1a 100%);
+    }
+    .settings-column .world-card::before{
+      content:"";
+      position:absolute;
+      inset:4px 6px;
+      border-top:1px solid rgba(205,174,119,.58);
+      border-bottom:1px solid rgba(205,174,119,.58);
+      pointer-events:none;
+      opacity:1;
+    }
+    .settings-column .world-card:hover{
+      transform:translateX(4px);
+      filter:brightness(1.15);
+      border-color:#d0ad70;
+      box-shadow:inset 0 1px 0 rgba(255,230,185,.2),0 5px 12px rgba(0,0,0,.4);
+    }
+    .settings-column .world-card .card-top{
+      display:flex;
+      align-items:center;
+      width:100%;
+      min-width:0;
+      padding:0 0 0 13px;
+      margin:0;
+    }
+    .settings-column .world-card .card-symbol,
+    .settings-column .world-card .card-bottom,
+    .settings-column .world-card p,
+    .settings-column .world-card .arrow,
+    .settings-column .world-card::after{
+      display:none !important;
+    }
+    .settings-column .world-card h3{
+      margin:0;
+      width:100%;
+      color:#ead8b4;
+      font-family:"LewisStockton",Georgia,serif;
+      font-size:1rem;
+      font-weight:400;
+      letter-spacing:.055em;
+      line-height:1.2;
+      text-align:center;
+      text-shadow:0 1px 2px rgba(0,0,0,.8);
+    }
+    @media(max-width:850px){
+      .settings-column .world-grid{grid-template-columns:1fr}
+    }
+
+
+    /* Upright volumes in the Settings shelf: icon, title, then short description. */
+    .settings-column .world-grid{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:12px;
+      align-items:stretch;
+    }
+    .settings-column .world-card{
+      position:relative;
+      display:flex;
+      flex-direction:column;
+      justify-content:flex-start;
+      align-items:stretch;
+      min-height:205px;
+      height:100%;
+      padding:18px 13px 16px;
+      overflow:hidden;
+      text-decoration:none;
+      border:1px solid #92764e;
+      border-top:5px solid #b08b58;
+      border-bottom:4px solid #4a3327;
+      border-radius:5px 5px 3px 3px;
+      background:
+        linear-gradient(180deg,rgba(255,255,255,.055),transparent 10%,transparent 90%,rgba(0,0,0,.28)),
+        repeating-linear-gradient(90deg,rgba(255,255,255,.014) 0 1px,transparent 1px 4px),
+        linear-gradient(145deg,#4b2927 0%,#321d1d 52%,#241a18 100%);
+      box-shadow:inset 1px 0 0 rgba(255,230,185,.12),
+                 inset -2px 0 0 rgba(0,0,0,.25),
+                 0 4px 8px rgba(0,0,0,.3);
+      transition:transform .18s ease,filter .18s ease,box-shadow .18s ease;
+    }
+    .settings-column .world-card:nth-child(4n+2){
+      background:
+        linear-gradient(180deg,rgba(255,255,255,.055),transparent 10%,transparent 90%,rgba(0,0,0,.28)),
+        repeating-linear-gradient(90deg,rgba(255,255,255,.014) 0 1px,transparent 1px 4px),
+        linear-gradient(145deg,#34443a 0%,#24352d 52%,#192720 100%);
+    }
+    .settings-column .world-card:nth-child(4n+3){
+      background:
+        linear-gradient(180deg,rgba(255,255,255,.055),transparent 10%,transparent 90%,rgba(0,0,0,.28)),
+        repeating-linear-gradient(90deg,rgba(255,255,255,.014) 0 1px,transparent 1px 4px),
+        linear-gradient(145deg,#59402b 0%,#3e2c20 52%,#2a2019 100%);
+    }
+    .settings-column .world-card:nth-child(4n){
+      background:
+        linear-gradient(180deg,rgba(255,255,255,.055),transparent 10%,transparent 90%,rgba(0,0,0,.28)),
+        repeating-linear-gradient(90deg,rgba(255,255,255,.014) 0 1px,transparent 1px 4px),
+        linear-gradient(145deg,#3d3430 0%,#2c2522 52%,#201c1a 100%);
+    }
+    .settings-column .world-card::before{
+      content:"";
+      position:absolute;
+      inset:6px 5px;
+      border-left:1px solid rgba(205,174,119,.42);
+      border-right:1px solid rgba(205,174,119,.42);
+      pointer-events:none;
+      opacity:1;
+      box-shadow:none;
+    }
+    .settings-column .world-card:hover{
+      transform:translateY(-3px);
+      filter:brightness(1.14);
+      border-color:#d0ad70;
+      box-shadow:0 8px 15px rgba(0,0,0,.4);
+    }
+    .settings-column .world-card .card-top{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:flex-start;
+      width:100%;
+      min-width:0;
+      padding:0;
+      margin:0;
+      text-align:center;
+    }
+    .settings-column .world-card .card-symbol{
+      display:flex !important;
+      align-items:center;
+      justify-content:center;
+      width:48px;
+      height:48px;
+      min-width:48px;
+      margin:0 auto 12px;
+      border:1px solid rgba(207,174,119,.75);
+      border-radius:50%;
+      color:#d4b77f;
+      background:rgba(0,0,0,.18);
+      box-shadow:inset 0 0 0 3px rgba(207,174,119,.08);
+    }
+    .settings-column .world-card .card-symbol svg{
+      width:25px;
+      height:25px;
+    }
+    .settings-column .world-card .card-bottom,
+    .settings-column .world-card .arrow,
+    .settings-column .world-card::after{
+      display:none !important;
+    }
+    .settings-column .world-card h3{
+      display:block;
+      margin:0 0 8px;
+      width:100%;
+      color:#ead8b4;
+      font-family:"LewisStockton",Georgia,serif;
+      font-size:1rem;
+      font-weight:400;
+      letter-spacing:.055em;
+      line-height:1.25;
+      text-align:center;
+      text-shadow:0 1px 2px rgba(0,0,0,.8);
+    }
+    .settings-column .world-card p{
+      display:block !important;
+      margin:0 auto;
+      max-width:28ch;
+      color:#c8b99e;
+      font-family:Georgia,serif;
+      font-size:.82rem;
+      font-weight:400;
+      line-height:1.45;
+      text-align:center;
+    }
+    @media(max-width:850px){
+      .settings-column .world-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+    @media(max-width:560px){
+      .settings-column .world-grid{grid-template-columns:1fr}
+      .settings-column .world-card{min-height:180px}
+    }
+
+
+    .settings-column .world-card .card-symbol{
+      display:flex !important;
+      align-items:center;
+      justify-content:center;
+      width:72px;
+      height:72px;
+      min-width:72px;
+      margin:0 auto 10px;
+      padding:0;
+      border:0;
+      border-radius:0;
+      color:inherit;
+      background:transparent;
+      box-shadow:none;
+    }
+    .settings-column .world-card .card-symbol img{
+      display:block;
+      width:68px;
+      height:68px;
+      object-fit:contain;
+      object-position:center;
+      border:0;
+      border-radius:3px;
+      box-shadow:0 2px 5px rgba(0,0,0,.32);
+    }
+
+
+    /* Original circular emblems sit to the left; lettering is offset to keep them visible. */
+    .settings-column .world-card::before{
+      display:none !important;
+      content:none !important;
+    }
+    .settings-column .world-card .card-top{
+      position:relative;
+      z-index:1;
+      display:flex;
+      flex-direction:column;
+      align-items:flex-start;
+      justify-content:center;
+      width:100%;
+      min-width:0;
+      min-height:100%;
+      padding:0 0 0 104px;
+      margin:0;
+      text-align:left;
+    }
+    .settings-column .world-card .card-symbol{
+      position:absolute;
+      z-index:0;
+      left:-5px;
+      top:50%;
+      transform:translateY(-50%);
+      display:block !important;
+      width:164px;
+      height:164px;
+      min-width:164px;
+      margin:0;
+      padding:0;
+      border:0;
+      border-radius:0;
+      background:transparent;
+      box-shadow:none;
+      opacity:.48;
+      pointer-events:none;
+    }
+    .settings-column .world-card .card-symbol img{
+      display:block;
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      border:0;
+      border-radius:0;
+      box-shadow:none;
+    }
+    .settings-column .world-card h3,
+    .settings-column .world-card p{
+      position:relative;
+      z-index:2;
+      width:100%;
+      text-align:left;
+    }
+    .settings-column .world-card h3{
+      margin:0 0 9px;
+      text-shadow:0 2px 5px rgba(0,0,0,.98),0 0 10px rgba(0,0,0,.9);
+    }
+    .settings-column .world-card p{
+      max-width:none;
+      margin:0;
+      text-shadow:0 1px 4px rgba(0,0,0,.98),0 0 8px rgba(0,0,0,.9);
+    }
+    @media(max-width:560px){
+      .settings-column .world-card .card-top{padding-left:92px}
+      .settings-column .world-card .card-symbol{width:146px;height:146px;min-width:146px;left:-8px}
+    }
 
   </style>
 </head>
@@ -377,8 +823,8 @@
           </div>
           <div class="search-wrap">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m16.5 16.5 4 4"/></svg>
-            <input class="search" id="archiveSearch" type="search" placeholder="Find a universe or subject..." aria-label="Search universes">
-            <p class="search-hint">Search the archive's universe directory.</p>
+            <input class="search" id="archiveSearch" type="search" placeholder="Find a setting..." aria-label="Search universes">
+            <p class="search-hint">Search the settings directory.</p>
           </div>
         </div>
         <div class="hero-art" aria-hidden="true">
@@ -389,23 +835,52 @@
       </div>
     </section>
 
+    
     <section class="section" id="universes">
       <div class="shell">
-        <div class="section-head">
-          <div><p class="section-kicker">Choose your destination</p><h2>Explore the universes</h2><p class="section-desc">Each setting has its own stories, characters and history. Choose a world to begin exploring.</p></div>
-          <a class="text-link" href="main-menu.html">View the original index ↗</a>
-        </div>
-        <div class="world-grid" id="worldGrid">
-          <a class="world-card card-fer" data-search="world of fera fera fantasy magic aether nations history races" href="0.-profile-pinned/fera-world-basic-information.html" data-status="IN DEVELOPMENT">
-            <div class="card-top"><div class="card-symbol"><img src="archive-assets/world-of-fera.webp" alt="The World of Fera setting emblem" /></div><h3>The World of Fera</h3><p>An expansive fantasy setting of nations, peoples, magic, history and conflict.</p></div>
+        <div class="section-head"><div><p class="section-kicker">The collected worlds</p><h2>Explore the archive</h2><p class="section-desc">Start with an introduction or go directly to a setting.</p></div></div>
+        <div class="directory-split">
+          <div class="intro-column">
+            <div class="split-heading"><p class="section-kicker">Start here</p><h3>Introduction to the setting</h3><p>Brief guides for readers discovering each world.</p></div>
+            <div class="intro-directory"><a class="intro-entry" href="introductions/world-of-fera.html">
+            <span><small>SETTING GUIDE</small><strong>The World of Fera</strong><em>A starting point for the world, its history and its lore.</em></span><b>Read introduction ↗</b>
+          </a><a class="intro-entry" href="introductions/mortal-appetite.html">
+            <span><small>SETTING GUIDE</small><strong>Mortal Appetite</strong><em>An introduction to the series and its setting.</em></span><b>Read introduction ↗</b>
+          </a><a class="intro-entry" href="introductions/faithless.html">
+            <span><small>SETTING GUIDE</small><strong>Faithless</strong><em>An introduction to the setting and its characters.</em></span><b>Read introduction ↗</b>
+          </a><a class="intro-entry" href="introductions/metro-of-ashes.html">
+            <span><small>SETTING GUIDE</small><strong>Metro of Ashes</strong><em>A brief overview and guide for new readers.</em></span><b>Read introduction ↗</b>
+          </a><a class="intro-entry" href="introductions/net.html">
+            <span><small>SETTING GUIDE</small><strong>.Net</strong><em>A brief overview and guide for new readers.</em></span><b>Read introduction ↗</b>
+          </a><a class="intro-entry" href="introductions/void-apostasy.html">
+            <span><small>SETTING GUIDE</small><strong>Void Apostasy</strong><em>A brief overview and guide for new readers.</em></span><b>Read introduction ↗</b>
+          </a><a class="intro-entry" href="introductions/citadel-of-darkness.html">
+            <span><small>SETTING GUIDE</small><strong>Citadel of Darkness</strong><em>A brief overview and guide for new readers.</em></span><b>Read introduction ↗</b>
+          </a><a class="intro-entry" href="introductions/tunnels-of-despair.html">
+            <span><small>SETTING GUIDE</small><strong>Tunnels of Despair</strong><em>A brief overview and guide for new readers.</em></span><b>Read introduction ↗</b>
+          </a><a class="intro-entry" href="introductions/the-way-the-stars-fall.html">
+            <span><small>SETTING GUIDE</small><strong>The Way the Stars Fall</strong><em>A brief overview and guide for new readers.</em></span><b>Read introduction ↗</b>
+          </a><a class="intro-entry" href="introductions/dead-north.html">
+            <span><small>SETTING GUIDE</small><strong>Dead North</strong><em>A brief overview and guide for new readers.</em></span><b>Read introduction ↗</b>
+          </a><a class="intro-entry" href="introductions/velvet-veil.html">
+            <span><small>SETTING GUIDE</small><strong>Velvet Veil</strong><em>A brief overview and guide for new readers.</em></span><b>Read introduction ↗</b>
+          </a><a class="intro-entry" href="introductions/the-long-war.html">
+            <span><small>SETTING GUIDE</small><strong>The Long War</strong><em>A brief overview and guide for new readers.</em></span><b>Read introduction ↗</b>
+          </a></div>
+          </div>
+          <div class="settings-column">
+            <div class="split-heading"><p class="section-kicker">Browse the archive</p><h3>The settings</h3><p>Go straight to a world and explore its records.</p></div>
+            <div class="world-grid" id="worldGrid">
+          <a class="world-card card-fer" data-search="world of fera fera fantasy magic aether nations history races" href="world-of-fera.html" data-status="IN DEVELOPMENT">
+            <div class="card-top"><div class="card-symbol"><img src="archive-assets/world-of-fera.png" alt="" /></div><h3>The World of Fera</h3><p>An expansive fantasy setting of nations, peoples, magic, history and conflict.</p></div>
             <div class="card-bottom"><span>Fantasy · Worldbuilding</span><span class="arrow">↗</span></div>
           </a>
           <div class="world-card card-horror" data-search="mortal appetite horror chloe arend concordia mortis an education in flesh" data-status="IN DEVELOPMENT">
-            <div class="card-top"><div class="card-symbol"><img src="archive-assets/mortal-appetite.webp" alt="Mortal Appetite setting emblem" /></div><h3>Mortal Appetite</h3><p>A dark psychological horror series exploring appetite, identity and the human condition.</p></div>
+            <div class="card-top"><div class="card-symbol"><img src="archive-assets/mortal-appetite.png" alt="" /></div><h3>Mortal Appetite</h3><p>A dark psychological horror series exploring appetite, identity and the human condition.</p></div>
             <div class="card-bottom"><span>Horror · Fiction</span><span class="arrow">Portal in development</span></div>
           </div>
           <a class="world-card card-faith" data-search="faithless faith hopkins contemporary drama characters" href="2.-roleplay/faithless-character-list.html" data-status="IN DEVELOPMENT">
-            <div class="card-top"><div class="card-symbol"><img src="archive-assets/faithless.webp" alt="Faithless setting emblem" /></div><h3>Faithless</h3><p>A raw, character-driven contemporary drama about anger, survival and fragile connections.</p></div>
+            <div class="card-top"><div class="card-symbol"><img src="archive-assets/faithless.png" alt="" /></div><h3>Faithless</h3><p>A raw, character-driven contemporary drama about anger, survival and fragile connections.</p></div>
             <div class="card-bottom"><span>Drama · Characters</span><span class="arrow">↗</span></div>
           </a>
           <a class="world-card card-metro" data-search="metro of ashes post apocalypse nuclear wasteland survival underground" href="main-menu.html#metro-of-ashes" data-status="IN DEVELOPMENT">
@@ -413,15 +888,15 @@
             <div class="card-bottom"><span>Post-apocalyptic · Survival</span><span class="arrow">↗</span></div>
           </a>
           <a class="world-card card-net" data-search="net .net cyberpunk science fiction hacker" href="main-menu.html#net" data-status="IN DEVELOPMENT">
-            <div class="card-top"><div class="card-symbol"><img src="archive-assets/net.webp" alt=".Net setting emblem" /></div><h3>.Net</h3><p>A cyberpunk setting of networks, technology, identity and the people navigating the digital world.</p></div>
+            <div class="card-top"><div class="card-symbol"><img src="archive-assets/net.png" alt="" /></div><h3>.Net</h3><p>A cyberpunk setting of networks, technology, identity and the people navigating the digital world.</p></div>
             <div class="card-bottom"><span>Cyberpunk · Science fiction</span><span class="arrow">↗</span></div>
           </a>
           <a class="world-card card-sci" data-search="void apostasy science fiction empire aliens mutants heretics space" href="main-menu.html#the-void-apostasy" data-status="IN DEVELOPMENT">
-            <div class="card-top"><div class="card-symbol"><img src="archive-assets/void-apostasy.webp" alt="Void Apostasy setting emblem" /></div><h3>Void Apostasy</h3><p>A far-future human Empire struggling to survive against aliens, mutants and heresy.</p></div>
+            <div class="card-top"><div class="card-symbol"><img src="archive-assets/void-apostasy.png" alt="" /></div><h3>Void Apostasy</h3><p>A far-future human Empire struggling to survive against aliens, mutants and heresy.</p></div>
             <div class="card-bottom"><span>Science fiction · Space opera</span><span class="arrow">↗</span></div>
           </a>
           <a class="world-card" data-search="citadel of darkness william blake limbo horror novel" href="5.-books/non-published/novel/citadel-of-darkness-(novel).html" data-status="IN DEVELOPMENT">
-            <div class="card-top"><div class="card-symbol"><img src="archive-assets/citadel-of-darkness.webp" alt="Citadel of Darkness setting emblem" /></div><h3>Citadel of Darkness</h3><p>A writer trapped in Limbo must turn creativity itself into a way home.</p></div>
+            <div class="card-top"><div class="card-symbol"><img src="archive-assets/citadel-of-darkness.png" alt="" /></div><h3>Citadel of Darkness</h3><p>A writer trapped in Limbo must turn creativity itself into a way home.</p></div>
             <div class="card-bottom"><span>Novel · Dark fantasy</span><span class="arrow">↗</span></div>
           </a>
           <a class="world-card" data-search="tunnels of despair horror underground" href="main-menu.html#tunnels-of-despair" data-status="IN DEVELOPMENT">
@@ -434,11 +909,11 @@
           </a>
 
 <a class="world-card card-horror" data-status="IN DEVELOPMENT" data-search="dead north violet quinn horror winter snow" href="main-menu.html#dead-north">
-            <div class="card-top"><div class="card-symbol"><img src="archive-assets/dead-north.webp" alt="Dead North setting emblem" /></div><h3>Dead North</h3><p>A northern horror setting featuring Dr Violet Quinn.</p></div>
+            <div class="card-top"><div class="card-symbol"><img src="archive-assets/dead-north.png" alt="" /></div><h3>Dead North</h3><p>A northern horror setting featuring Dr Violet Quinn.</p></div>
             <div class="card-bottom"><span>Horror · Setting</span><span class="arrow">↗</span></div>
           </a>
 <a class="world-card card-horror" data-status="IN DEVELOPMENT" data-search="velvet veil vampire masquerade lucien" href="main-menu.html#velvet-veil">
-            <div class="card-top"><div class="card-symbol"><img src="archive-assets/velvet-veil.webp" alt="Velvet Veil setting emblem" /></div><h3>Velvet Veil</h3><p>A vampire-themed setting of masks, intrigue and the night.</p></div>
+            <div class="card-top"><div class="card-symbol"><img src="archive-assets/velvet-veil.png" alt="" /></div><h3>Velvet Veil</h3><p>A vampire-themed setting of masks, intrigue and the night.</p></div>
             <div class="card-bottom"><span>Gothic · Vampire fiction</span><span class="arrow">↗</span></div>
           </a>
 <a class="world-card card-sci" data-status="IN DEVELOPMENT" data-search="the long war" href="main-menu.html#the-long-war">
@@ -446,11 +921,15 @@
             <div class="card-bottom"><span>Setting · In development</span><span class="arrow">↗</span></div>
           </a>
         </div>
-        <div class="no-results" id="noResults">No matching universes found. Try another search.</div>
+        
+            </div>
+            <div class="no-results" id="noResults">No matching settings found. Try another search.</div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="section" id="explore">
+<section class="section" id="explore">
       <div class="shell">
         <div class="section-head"><div><p class="section-kicker">Beyond the worlds</p><h2>Explore the archive</h2><p class="section-desc">Not everything here belongs to a single universe. Find the books, roleplay material and other creative work.</p></div></div>
         <div class="quick-grid">
